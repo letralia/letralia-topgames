@@ -1,6 +1,6 @@
 /* Letralia TOPGAMES · encima de la hoja de Letralia TOP10. Cada fuente tiene su color en toda la web. */
-:root { --c-im: #ff3b00; --c-cr: #00a84f; --c-wp: #8b1cf0; --c-st: #0050ff; --c-le: #e6007e; --c-pa: #7aa800; }
-.p-im { --p: var(--c-im); } .p-cr { --p: var(--c-cr); } .p-st { --p: var(--c-st); } .p-le { --p: var(--c-le); } .p-pa { --p: var(--c-pa); }
+:root { --c-im: #ff3b00; --c-cr: #00a84f; --c-wp: #8b1cf0; --c-st: #0f8ba8; --c-ig: #0050ff; --c-le: #e6007e; --c-pa: #7aa800; }
+.p-im { --p: var(--c-im); } .p-cr { --p: var(--c-cr); } .p-st { --p: var(--c-st); } .p-ig { --p: var(--c-ig); } .p-le { --p: var(--c-le); } .p-pa { --p: var(--c-pa); }
 [hidden] { display: none !important; }
 .cab { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "marca nav juego"; }
 @media (max-width: 1000px) { .cab { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "marca juego" "nav nav"; } }
