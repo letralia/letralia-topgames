@@ -1,6 +1,6 @@
 # Letralia TOPGAMES
 
-El videojuego, obra cultural del siglo XXI. Juegos, sagas, compañías, personas, plataformas y países medidos en tres fuentes que nunca se suman (Wikipedia, crítica profesional e IGDB).
+El videojuego, obra cultural del siglo XXI. Juegos, sagas, compañías, personas, plataformas y países medidos en tres fuentes que nunca se suman (Wikipedia, crítica profesional y atención social, según IGDB).
 
 Web estática, sin dependencias: abre `index.html` o sirve la carpeta.
 
