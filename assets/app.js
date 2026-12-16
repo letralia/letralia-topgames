@@ -204,7 +204,7 @@ function ranking(P) {
     const celJ = (j, c) => { if (c === 'tr') return `<td class="tv">${casillas(j)}</td>`; const x = CJ[c], v = val(j, c), p = pct && x.p;
       return `<td class="n ${x.c}"${x.p && j[x.p] != null ? ` title="${N(x.v(j), x.d)} ${x.u} · percentil ${N(j[x.p], 1)}"` : ''}>${v == null ? '<span class="nc-o" title="Sin dato">–</span>' : (c === 'dif' && v > 0 ? '+' : '') + N(v, p ? 1 : x.d) + (p ? '' : x.s || '') + db(p ? v : x.w(v))}</td>`; };
     const celE = (x, c) => { const y = CE[c], v = x[c]; return `<td class="n ${y.c || ''}">${v == null ? '<span class="nc-o">–</span>' : N(v, y.d) + (y.s || '') + db(v / mx[c] * 100)}</td>`; };
-    const cuerpo = vis.map((x, k) => `<tr><td class="pos">${pag * 50 + k + 1}</td><td class="nom"><span class="l1" title="${esc(esJ ? x.t : x.n)}">${esJ ? aJ(x) : aE(tipo, x.i)}</span><span class="sub">${esJ ? sub(x) : subE(tipo, x)}</span></td>${cols.map(c => esJ ? celJ(x, c) : celE(x, c)).join('')}</tr>`).join('');
+    const cuerpo = vis.map((x, k) => `<tr><td class="pos">${pag * 50 + k + 1}</td><td class="nom${esJ ? ' cm' : ''}">${esJ ? mp(x) : ''}<span class="l1" title="${esc(esJ ? x.t : x.n)}">${esJ ? aJ(x) : aE(tipo, x.i)}</span><span class="sub">${esJ ? sub(x) : subE(tipo, x)}</span></td>${cols.map(c => esJ ? celJ(x, c) : celE(x, c)).join('')}</tr>`).join('');
     $('#res').innerHTML = `<div class="sobre-tabla"><p class="recuento">${N(n)} ${esJ ? 'juegos' : ENT[tipo].t.toLowerCase()}</p>${esJ ? leyenda : ''}</div><div class="tabla-caja" id="tabla"><table${esJ ? (cols.length < 5 ? ' class="una"' : '') : ' class="ent"'}><thead><tr><th></th><th>${esJ ? 'Juego' : ENT[tipo].s}</th>${cols.map(cab).join('')}</tr></thead><tbody>${cuerpo || `<tr><td></td><td colspan="${cols.length + 1}" class="aviso">Ningún resultado con estos filtros.</td></tr>`}</tbody></table></div>
       ${n > 50 ? `<div class="pag"><button data-p="-1"${pag ? '' : ' disabled'}>← anteriores</button><span>${N(pag * 50 + 1)}-${N(Math.min(n, pag * 50 + 50))} de ${N(n)}</span><button data-p="1"${(pag + 1) * 50 < n ? '' : ' disabled'}>siguientes →</button></div>` : ''}
       <div class="notas"><p><span class="notas-et">Cómo se lee</span>${esJ ? `La transversalidad cuenta en cuántas fuentes está el juego en el top 10 % de su periodo; los empates se ordenan por el percentil medio. ${IM ? 'La nota de IMDb solo se usa con 50 votos o más.' : 'El porcentaje de positivas en Steam solo se usa con 50 reseñas o más.'} Vistas de Wikipedia: ${VENTANA}, en español, inglés, francés, alemán y japonés.${P.plam === 'solo' ? ' Exclusivo: Wikidata no anota el juego en ninguna plataforma fuera de las elegidas; si no eliges ninguna, son los que salen en una sola.' : ''}` : `Todas las columnas se recalculan con los filtros activos. PP: porcentaje de sus juegos en el top 10 %; en el corpus entero es el ${N(J.filter(j => j.tr).length / J.length * 100, 1)} %. Índice h: h juegos con al menos h millares de ${HU}. Un juego puede contar en más de una fila.${tipo === 'personas' ? ' Las personas y su género son los que constan en Wikidata; faltan muchos créditos, sobre todo fuera de la dirección y la música.' : ''}`} <a href="#/indicadores">Más en Indicadores</a>.</p></div>`;
@@ -220,7 +220,7 @@ const dato = (t, v) => v ? `<div><dt>${t}</dt><dd>${v}</dd></div>` : '';
 const cifra = (c, pl, v, u, pu = '') => `<div class="cifra ${c}"><span class="pl">${pl}</span><b>${v}</b><span class="ud">${u}</span><span class="pu">${pu}</span></div>`;
 const linea = l => l.map(x => `<div><dt style="color:inherit">${esc(x)}</dt></div>`).join('');
 const C4 = FK;
-const tablaJ = (l, n = 0) => `<div class="tabla-caja tabla-rk${n && l.length > n ? ' plegada' : ''}"><table><thead><tr><th></th><th>Juego</th>${C4.map(c => `<th class="n pl ${CJ[c].c}">${CJ[c].t}<span class="ud">${CJ[c].u}</span></th>`).join('')}<th class="n">Transv.</th></tr></thead><tbody>${l.map((j, k) => `<tr${n && k >= n ? ' class="extra"' : ''}><td class="pos">${k + 1}</td><td class="nom"><span class="l1" title="${esc(j.t)}">${aJ(j)}</span><span class="sub">${sub(j)}</span></td>${C4.map(c => `<td class="n ${CJ[c].c}">${j[c] == null ? '<span class="nc-o">–</span>' : N(j[c], CJ[c].d) + db(CJ[c].w(j[c]))}</td>`).join('')}<td class="tv">${casillas(j)}</td></tr>`).join('')}</tbody></table></div>${n && l.length > n ? `<button class="boton ver-todas">Ver los ${N(l.length)} juegos</button>` : ''}`;
+const tablaJ = (l, n = 0) => `<div class="tabla-caja tabla-rk${n && l.length > n ? ' plegada' : ''}"><table><thead><tr><th></th><th>Juego</th>${C4.map(c => `<th class="n pl ${CJ[c].c}">${CJ[c].t}<span class="ud">${CJ[c].u}</span></th>`).join('')}<th class="n">Transv.</th></tr></thead><tbody>${l.map((j, k) => `<tr${n && k >= n ? ' class="extra"' : ''}><td class="pos">${k + 1}</td><td class="nom cm">${mp(j)}<span class="l1" title="${esc(j.t)}">${aJ(j)}</span><span class="sub">${sub(j)}</span></td>${C4.map(c => `<td class="n ${CJ[c].c}">${j[c] == null ? '<span class="nc-o">–</span>' : N(j[c], CJ[c].d) + db(CJ[c].w(j[c]))}</td>`).join('')}<td class="tv">${casillas(j)}</td></tr>`).join('')}</tbody></table></div>${n && l.length > n ? `<button class="boton ver-todas">Ver los ${N(l.length)} juegos</button>` : ''}`;
 const despliega = () => $('.ver-todas')?.addEventListener('click', ev => { $('.tabla-caja.plegada').classList.add('abierta'); ev.target.remove(); });
 const comun = (a, b) => a.filter(x => b.includes(x)).length;
 
@@ -386,6 +386,29 @@ function portada(j) {
     return null; })());
   return cacheP.get(j);
 }
+// miniaturas de las tablas: se piden al asomar la fila; las de Wikipedia, de 50 en 50 en una sola consulta
+const mp = j => `<a class="mp" data-q="${j.q}" href="${url('juego', j.q)}" tabindex="-1" aria-hidden="true">${ICO.juegos}</a>`;
+const cacheM = new Map(); let colaM = new Set(), relojM;
+const ponM = (q, u) => { cacheM.set(q, u); if (u) $$(`.mp[data-q="${q}"]`).forEach(x => { x.innerHTML = `<img src="${esc(u)}" alt="">`; }); };
+async function wikiM(js, l, campo) {
+  const con = js.filter(j => j[campo]), hechos = new Set();
+  for (let i = 0; i < con.length; i += 50) try {
+    const lote = con.slice(i, i + 50), q = (await (await fetch(`https://${l}.wikipedia.org/w/api.php?` + new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', redirects: 1, prop: 'pageimages', piprop: 'thumbnail', pithumbsize: 250, pilimit: 50, pilicense: 'any', titles: lote.map(j => j[campo]).join('|') }))).json()).query;
+    const va = Object.fromEntries([...(q.normalized || []), ...(q.redirects || [])].map(x => [x.from, x.to])), im = Object.fromEntries(q.pages.map(x => [x.title, x.thumbnail?.source]));
+    lote.forEach(j => { let t = j[campo]; for (let k = 0; k < 3 && va[t]; k++) t = va[t]; if (im[t]) { hechos.add(j); ponM(j.q, im[t]); } });
+  } catch { /* sin red: se queda el icono */ }
+  return js.filter(j => !hechos.has(j));
+}
+async function vaciaM() {
+  const js = [...colaM].map(q => POR.juego.get(q)); colaM = new Set(); js.forEach(j => cacheM.set(j.q, null));
+  const sin = (await Promise.all(js.map(j => !j.sid ? j : new Promise(r => { const u = `https://shared.steamstatic.com/store_item_assets/steam/apps/${j.sid}/capsule_231x87.jpg`, i = new Image(); i.onload = () => { ponM(j.q, u); r(null); }; i.onerror = () => r(j); i.src = u; })))).filter(Boolean);
+  await wikiM(await wikiM(sin, 'en', 'wen'), 'es', 'wes');
+}
+const asoma = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; asoma.unobserve(e.target); const q = e.target.dataset.q;
+  if (cacheM.has(q)) { if (cacheM.get(q)) ponM(q, cacheM.get(q)); return; }
+  colaM.add(q); clearTimeout(relojM); relojM = setTimeout(vaciaM, 120); }), { rootMargin: '300px' });
+new MutationObserver(() => $$('.mp:not([data-v])').forEach(x => { x.dataset.v = 1; asoma.observe(x); })).observe($('#main'), { childList: true, subtree: true });
 const logoP = (i, alto) => D.pla[i][6] ? `<img class="lg-p" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(D.pla[i][6])}?width=160" alt="${esc(D.pla[i][1])}" title="${esc(D.pla[i][1])}" onerror="this.replaceWith(this.alt)">` : `<span class="lg-t">${esc(D.pla[i][1])}</span>`;
 
 // ------------------------------------------------------------------ indicadores, descargas, acerca
